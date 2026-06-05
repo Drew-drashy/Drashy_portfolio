@@ -22,7 +22,7 @@ const itemVariants: Variants = {
 
 export default function Hero() {
   return (
-    <section className="min-h-screen flex items-center px-6 pt-20 max-w-5xl mx-auto relative overflow-hidden">
+    <section id="chapter-0" className="min-h-screen flex items-center px-6 pt-20 max-w-5xl mx-auto relative overflow-hidden">
       {/* Subtle gradient orb background */}
       <div
         className="absolute top-1/4 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
