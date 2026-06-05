@@ -10,7 +10,14 @@ export default function NpmPackage() {
         whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6"
+        className="rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6"
+        style={{
+          background: "rgba(255,255,255,0.4)",
+          backdropFilter: "blur(20px) saturate(180%)",
+          WebkitBackdropFilter: "blur(20px) saturate(180%)",
+          border: "1px solid rgba(255,255,255,0.7)",
+          boxShadow: "0 8px 40px rgba(99,102,241,0.12)",
+        }}
       >
         <div className="flex-1">
           <p className="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-2">

@@ -20,11 +20,19 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-100"
-          : "bg-transparent"
+          ? "shadow-lg shadow-indigo-100/50"
+          : ""
       }`}
+      style={{
+        background: scrolled
+          ? "rgba(255,255,255,0.55)"
+          : "rgba(255,255,255,0.0)",
+        backdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(20px) saturate(180%)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.6)" : "none",
+      }}
     >
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
         <span className="font-bold text-lg tracking-tight text-gray-900">

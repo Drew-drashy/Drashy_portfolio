@@ -9,15 +9,10 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
 
   const x = useMotionValue(0);
   const y = useMotionValue(0);
-
   const springX = useSpring(x, { stiffness: 200, damping: 20 });
   const springY = useSpring(y, { stiffness: 200, damping: 20 });
-
   const rotateX = useTransform(springY, [-0.5, 0.5], [8, -8]);
   const rotateY = useTransform(springX, [-0.5, 0.5], [-8, 8]);
-
-  const shineRotateX = useTransform(springY, [-0.5, 0.5], [-5, 5]);
-  const shineRotateY = useTransform(springX, [-0.5, 0.5], [5, -5]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = cardRef.current?.getBoundingClientRect();
@@ -43,20 +38,17 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
         ref={cardRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col h-full cursor-default relative"
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: "preserve-3d",
+          background: "rgba(255,255,255,0.45)",
+          backdropFilter: "blur(16px) saturate(160%)",
+          WebkitBackdropFilter: "blur(16px) saturate(160%)",
+          border: "1px solid rgba(255,255,255,0.7)",
+        }}
+        className="rounded-2xl p-6 shadow-xl shadow-indigo-100/40 hover:shadow-2xl hover:shadow-indigo-200/50 transition-shadow duration-300 flex flex-col h-full cursor-default"
       >
-        {/* Shine overlay */}
-        <motion.div
-          style={{
-            rotateX: shineRotateX,
-            rotateY: shineRotateY,
-            translateZ: 10,
-          }}
-          className="absolute inset-0 rounded-xl pointer-events-none"
-          aria-hidden
-        />
-
         <h3 className="text-lg font-bold text-gray-900 mb-2">{project.name}</h3>
         <p className="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
           {project.description}
@@ -65,7 +57,12 @@ export default function ProjectCard({ project, index = 0 }: { project: Project; 
           {project.stack.map((tech) => (
             <span
               key={tech}
-              className="px-2 py-0.5 bg-indigo-50 text-indigo-700 text-xs font-medium rounded-full"
+              className="px-2 py-0.5 text-xs font-medium rounded-full"
+              style={{
+                background: "rgba(99,102,241,0.12)",
+                color: "#4f46e5",
+                border: "1px solid rgba(99,102,241,0.2)",
+              }}
             >
               {tech}
             </span>

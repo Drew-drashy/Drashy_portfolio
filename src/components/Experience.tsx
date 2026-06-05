@@ -32,7 +32,13 @@ export default function Experience() {
               <div className="absolute left-0 top-1 w-8 h-8 bg-indigo-600 rounded-full hidden sm:flex items-center justify-center">
                 <div className="w-3 h-3 bg-white rounded-full" />
               </div>
-              <div className="bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow duration-300">
+              <div className="rounded-2xl p-6 hover:shadow-xl transition-shadow duration-300" style={{
+                  background: "rgba(255,255,255,0.5)",
+                  backdropFilter: "blur(16px) saturate(160%)",
+                  WebkitBackdropFilter: "blur(16px) saturate(160%)",
+                  border: "1px solid rgba(255,255,255,0.75)",
+                  boxShadow: "0 8px 32px rgba(99,102,241,0.08)",
+                }}>
                 <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                   <div>
                     <h3 className="text-lg font-bold text-gray-900">{exp.role}</h3>
