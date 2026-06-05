@@ -1,24 +1,35 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
 const stack = [
-  "React Native",
-  "Expo",
-  "Django",
-  "DRF",
-  "Kotlin",
-  "Jetpack Compose",
-  "Next.js",
-  "TypeScript",
-  "PostgreSQL",
-  "Redis",
-  "Celery",
-  "WebSockets",
+  "React Native", "Expo", "Django", "DRF", "Kotlin",
+  "Jetpack Compose", "Next.js", "TypeScript", "PostgreSQL",
+  "Redis", "Celery", "WebSockets",
 ];
 
 export default function About() {
+  const ref = useRef<HTMLElement>(null);
+  const isInView = useInView(ref, { once: true, margin: "-80px" });
+
   return (
-    <section id="about" className="py-24 px-6 max-w-5xl mx-auto">
-      <h2 className="text-3xl font-bold text-gray-900 mb-8">About</h2>
+    <section id="about" ref={ref} className="py-24 px-6 max-w-5xl mx-auto">
+      <motion.h2
+        initial={{ opacity: 0, x: -30 }}
+        animate={isInView ? { opacity: 1, x: 0 } : {}}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+        className="text-3xl font-bold text-gray-900 mb-8"
+      >
+        About
+      </motion.h2>
       <div className="grid md:grid-cols-2 gap-12">
-        <div className="space-y-4 text-gray-600 leading-relaxed">
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.1, ease: "easeOut" }}
+          className="space-y-4 text-gray-600 leading-relaxed"
+        >
           <p>
             I&apos;m a full-stack developer with a focus on shipping real
             products — mobile apps, REST APIs, and voice-powered systems.
@@ -37,22 +48,29 @@ export default function About() {
             and maintain Jumpfast, a production-ready Django starter kit
             used across my projects.
           </p>
-        </div>
-        <div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={isInView ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
+        >
           <p className="text-sm font-semibold text-gray-400 uppercase tracking-widest mb-4">
             Tech Stack
           </p>
           <div className="flex flex-wrap gap-2">
-            {stack.map((tech) => (
-              <span
+            {stack.map((tech, i) => (
+              <motion.span
                 key={tech}
-                className="px-3 py-1.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ duration: 0.4, delay: 0.3 + i * 0.04, ease: "easeOut" }}
+                className="px-3 py-1.5 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm hover:border-indigo-400 hover:text-indigo-600 transition-colors cursor-default"
               >
                 {tech}
-              </span>
+              </motion.span>
             ))}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

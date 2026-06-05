@@ -1,7 +1,17 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 export default function NpmPackage() {
   return (
     <section className="py-16 px-6 max-w-5xl mx-auto">
-      <div className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6">
+      <motion.div
+        initial={{ opacity: 0, y: 40, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 rounded-2xl p-8 flex flex-col sm:flex-row items-start sm:items-center gap-6"
+      >
         <div className="flex-1">
           <p className="text-xs font-bold text-indigo-500 uppercase tracking-widest mb-2">
             Open Source · npm package
@@ -14,22 +24,26 @@ export default function NpmPackage() {
             Native — zero heavy dependencies, fully typed, drop-in ready.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a
+            <motion.a
               href="https://www.npmjs.com/package/react-native-places-autocomplete-lite"
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
               className="px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-700 transition-colors"
             >
               View on npm →
-            </a>
-            <a
+            </motion.a>
+            <motion.a
               href="https://github.com/Drew-drashy"
               target="_blank"
               rel="noopener noreferrer"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
               className="px-4 py-2 border border-gray-200 text-gray-700 text-sm font-semibold rounded-lg hover:border-indigo-400 hover:text-indigo-600 transition-colors"
             >
               GitHub
-            </a>
+            </motion.a>
           </div>
         </div>
         <div className="bg-white border border-indigo-100 rounded-xl px-5 py-4 text-center shadow-sm min-w-[120px]">
@@ -40,7 +54,7 @@ export default function NpmPackage() {
             className="mx-auto"
           />
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
