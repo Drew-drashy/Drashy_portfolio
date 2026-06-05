@@ -4,9 +4,9 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const stack = [
-  "React Native", "Expo", "Django", "DRF", "Kotlin",
-  "Jetpack Compose", "Next.js", "TypeScript", "PostgreSQL",
-  "Redis", "Celery", "WebSockets",
+  "React Native", "Expo", "Django", "DRF", "Node.js",
+  "Kotlin", "Jetpack Compose", "Next.js", "TypeScript",
+  "PostgreSQL", "Redis", "Celery", "WebSockets", "REST APIs",
 ];
 
 export default function About() {
