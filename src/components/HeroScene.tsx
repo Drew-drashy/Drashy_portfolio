@@ -20,8 +20,8 @@ function FloatingSphere() {
           attach="material"
           distort={0.45}
           speed={2}
-          roughness={0.1}
-          metalness={0.8}
+          roughness={0.3}
+          metalness={0.2}
         />
       </Sphere>
     </Float>
@@ -66,10 +66,10 @@ export default function HeroScene() {
         gl={{ antialias: true, alpha: true }}
         style={{ background: "transparent" }}
       >
-        <ambientLight intensity={0.5} />
-        <directionalLight position={[5, 5, 5]} intensity={1.5} />
-        <pointLight position={[-5, -5, -5]} intensity={0.5} color="#818cf8" />
-        <pointLight position={[5, -3, 2]} intensity={0.8} color="#6366F1" />
+        <ambientLight intensity={1.2} />
+        <directionalLight position={[5, 5, 5]} intensity={2} color="#ffffff" />
+        <pointLight position={[-4, 3, 3]} intensity={1.5} color="#a5b4fc" />
+        <pointLight position={[4, -3, 2]} intensity={1.2} color="#818cf8" />
         <FloatingSphere />
         <OrbitingRing />
         <SmallRing />
