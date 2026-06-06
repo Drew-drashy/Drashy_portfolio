@@ -4,6 +4,7 @@ import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
+import type { Line2 } from "three/addons/lines/Line2.js";
 
 function seededRandom(seed: number) {
   let s = seed;
@@ -71,8 +72,9 @@ function ClusterNode({
   const meshRef = useRef<THREE.Mesh>(null);
   useFrame((state) => {
     if (!meshRef.current) return;
-    meshRef.current.position.y =
-      position[1] + Math.sin(state.clock.elapsedTime * 0.8 + phase) * 0.08;
+    meshRef.current.position.x = position[0];
+    meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 0.8 + phase) * 0.08;
+    meshRef.current.position.z = position[2];
   });
   return (
     <mesh ref={meshRef} position={position}>
@@ -132,12 +134,12 @@ function PulsingBridge({
   end: [number, number, number];
   phase: number;
 }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const lineRef = useRef<any>(null);
+  const lineRef = useRef<Line2>(null);
   useFrame((state) => {
-    if (!lineRef.current?.material) return;
-    lineRef.current.material.opacity =
-      0.15 + 0.3 * (Math.sin(state.clock.elapsedTime * 1.2 + phase) * 0.5 + 0.5);
+    if (!lineRef.current) return;
+    const mat = lineRef.current.material;
+    if (Array.isArray(mat)) return;
+    mat.opacity = 0.15 + 0.3 * (Math.sin(state.clock.elapsedTime * 1.2 + phase) * 0.5 + 0.5);
   });
   return (
     <Line
@@ -184,7 +186,7 @@ function generateParticlePositions(count: number): Float32Array {
 const PARTICLE_POSITIONS = generateParticlePositions(60);
 
 function Particles() {
-  const positions = useMemo(() => PARTICLE_POSITIONS, []);
+  const positions = PARTICLE_POSITIONS;
   const pointsRef = useRef<THREE.Points>(null);
   useFrame((state) => {
     if (!pointsRef.current) return;
@@ -213,7 +215,7 @@ function GalaxyGraph() {
     groupRef.current.rotation.y = state.clock.elapsedTime * 0.04;
   });
   const allNodes = useMemo(() => CLUSTERS.map(generateNodes), []);
-  const hubNodes = allNodes.map((nodes) => nodes[0]);
+  const hubNodes = useMemo(() => allNodes.map((nodes) => nodes[0]), [allNodes]);
   return (
     <group ref={groupRef}>
       {CLUSTERS.map((cluster, i) => (
