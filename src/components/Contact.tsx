@@ -55,7 +55,7 @@ export default function Contact() {
             </motion.a>
           </div>
           <p className="text-gray-400 text-sm mt-16">
-            Built with Next.js · Drashy Sesodia · 2026
+          Drashy Sesodia · 2026
           </p>
         </motion.div>
       </div>

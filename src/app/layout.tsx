@@ -5,13 +5,13 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Drashy Sesodia — Full-Stack Developer",
+  title: "Drashy Sesodia — Versatile Full-Stack Developer",
   description:
-    "Full-stack developer building mobile apps, APIs, and voice systems. React Native, Django, Kotlin, Next.js.",
+    "Versatile developer turning business problems into optimized, scalable solutions across mobile apps, APIs, voice systems, and product experiences.",
   openGraph: {
-    title: "Drashy Sesodia — Full-Stack Developer",
+    title: "Drashy Sesodia — Versatile Full-Stack Developer",
     description:
-      "Full-stack developer building mobile apps, APIs, and voice systems.",
+      "Turning business problems into optimized, scalable solutions across mobile, backend, and product systems.",
     type: "website",
   },
 };

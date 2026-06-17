@@ -3,10 +3,10 @@
 import { useState, useEffect } from "react";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "#chapter-1" },
+  { label: "Experience", href: "#chapter-2" },
+  { label: "Projects", href: "#chapter-3" },
+  { label: "Contact", href: "#chapter-5" },
 ];
 
 export default function Navbar() {

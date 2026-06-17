@@ -6,9 +6,10 @@ import ChapterHeader from "@/components/ChapterHeader";
 import ChapterDivider from "@/components/ChapterDivider";
 
 const stack = [
+  "React", "AWS", "MYSQL", "NOSQL","MongoDB", "GraphQL", "Apollo", "Tailwind CSS", "HTML", "CSS",
   "React Native", "Expo", "Django", "DRF", "Node.js",
   "Kotlin", "Jetpack Compose", "Next.js", "TypeScript",
-  "PostgreSQL", "Redis", "Celery", "WebSockets", "REST APIs",
+  "PostgreSQL", "Redis", "Celery", "WebSockets", "REST APIs", "JWT Auth", "Git", "GitHub Actions", "Docker", "Nginx", "Linux","CI/CD"
 ];
 
 export default function About() {
